@@ -1,0 +1,142 @@
+==================
+Elements, fragments and doctype
+==================
+<!DOCTYPE html>
+<!-- "note" -->
+<>
+  <div class="a">"text" {value}</div>
+  <br/>
+</>
+---
+
+(source_file
+  (doctype_node)
+  (comment_node
+    (string_literal
+      (string_content)))
+  (element_node
+    (open_tag)
+    (element_node
+      (open_tag
+        (node_identifier
+          (identifier))
+        (node_attribute
+          (node_identifier
+            (identifier))
+          (rust_expression
+            (string_literal
+              (string_content)))))
+      (string_literal
+        (string_content))
+      (block
+        (identifier))
+      (close_tag
+        (node_identifier
+          (identifier))))
+    (self_closing_element_node
+      (node_identifier
+        (identifier)))
+    (close_tag)))
+
+==================
+Attributes
+==================
+<input type="text" prop:value=name on:click=move |_| set(1) {..attrs} disabled />
+---
+
+(source_file
+  (self_closing_element_node
+    (node_identifier
+      (identifier))
+    (node_attribute
+      (node_identifier
+        (identifier))
+      (rust_expression
+        (string_literal
+          (string_content))))
+    (node_attribute
+      (node_identifier
+        (identifier)
+        (identifier))
+      (rust_expression
+        (identifier)))
+    (node_attribute
+      (node_identifier
+        (identifier)
+        (identifier))
+      (rust_expression
+        (closure_expression
+          (closure_parameters)
+          (call_expression
+            (identifier)
+            (arguments
+              (integer_literal))))))
+    (block
+      (range_expression
+        (identifier)))
+    (node_identifier
+      (identifier))))
+
+==================
+Comments and text
+==================
+<p>
+  // line
+  /* block */
+  Hello, world
+</p>
+---
+
+(source_file
+  (element_node
+    (open_tag
+      (node_identifier
+        (identifier)))
+    (line_comment)
+    (block_comment)
+    (text_node)
+    (close_tag
+      (node_identifier
+        (identifier)))))
+
+==================
+Braced template
+==================
+{
+  <Show when=move || count() fallback=|| "none">
+    <Foo<u8>/>
+  </Show>
+}
+---
+
+(source_file
+  (delim_nodes
+    (element_node
+      (open_tag
+        (node_identifier
+          (identifier))
+        (node_attribute
+          (node_identifier
+            (identifier))
+          (rust_expression
+            (closure_expression
+              (closure_parameters)
+              (call_expression
+                (identifier)
+                (arguments)))))
+        (node_attribute
+          (node_identifier
+            (identifier))
+          (rust_expression
+            (closure_expression
+              (closure_parameters)
+              (string_literal
+                (string_content))))))
+      (self_closing_element_node
+        (generic_identifier
+          (node_identifier
+            (identifier))
+          (primitive_type)))
+      (close_tag
+        (node_identifier
+          (identifier))))))

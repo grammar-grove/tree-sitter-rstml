@@ -1,0 +1,43 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "rust_with_rstml",
+      "camelcase": "RustWithRstml",
+      "scope": "source.rust.rust_with_rstml",
+      "path": "rust_with_rstml",
+      "external-files": ["grammar/rstml.js", "grammar/rust.js", "src/rust/scanner.c"],
+      "file-types": ["rs"],
+      "highlights": ["queries/highlights.scm", "queries/rust/highlights.scm"],
+      "injections": "queries/rust/injections.scm",
+      "tags": "queries/rust/tags.scm",
+      "content-regex": "view!",
+      "injection-regex": "^rust_with_rstml$"
+    },
+    {
+      "name": "rstml",
+      "camelcase": "Rstml",
+      "scope": "source.rust.rstml",
+      "path": "rstml",
+      "external-files": ["grammar/rstml.js", "grammar/rust.js", "src/rust/scanner.c"],
+      "highlights": ["queries/highlights.scm", "queries/rust/highlights.scm"],
+      "injections": "queries/injections.scm",
+      "tags": "queries/rust/tags.scm",
+      "injection-regex": "^rstml$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Rust grammar with rstml view templates for tree-sitter",
+    "authors": [
+      {
+        "name": "Ryan Halliwell",
+        "email": "git@rayliwell.com"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-rstml"
+    }
+  }
+}

@@ -1,0 +1,101 @@
+==================
+View macro
+==================
+fn app() -> impl IntoView {
+    view! {
+        <div>{move || count.get()}</div>
+    }
+}
+---
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (abstract_type
+      (type_identifier))
+    (block
+      (macro_invocation
+        (identifier)
+        (delim_nodes
+          (element_node
+            (open_tag
+              (node_identifier
+                (identifier)))
+            (block
+              (closure_expression
+                (closure_parameters)
+                (call_expression
+                  (field_expression
+                    (identifier)
+                    (field_identifier))
+                  (arguments))))
+            (close_tag
+              (node_identifier
+                (identifier)))))))))
+
+==================
+view as an identifier
+==================
+fn f(view: View) {
+    let view = view.clone();
+    let x = view + 1;
+    view.show(view);
+}
+---
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (type_identifier)))
+    (block
+      (let_declaration
+        (identifier)
+        (call_expression
+          (field_expression
+            (identifier)
+            (field_identifier))
+          (arguments)))
+      (let_declaration
+        (identifier)
+        (binary_expression
+          (identifier)
+          (integer_literal)))
+      (expression_statement
+        (call_expression
+          (field_expression
+            (identifier)
+            (field_identifier))
+          (arguments
+            (identifier)))))))
+
+==================
+Other macros
+==================
+fn f() {
+    println!("{}", x);
+    vec![view; 2];
+}
+---
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (expression_statement
+        (macro_invocation
+          (identifier)
+          (token_tree
+            (string_literal
+              (string_content))
+            (identifier))))
+      (expression_statement
+        (macro_invocation
+          (identifier)
+          (token_tree
+            (identifier)
+            (integer_literal)))))))
